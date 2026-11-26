@@ -1,16 +1,93 @@
-# React + Vite
+# Gerenciador de Tarefas – React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Projeto desenvolvido utilizando **React e Vite** como atividade prática de gerenciamento de estados, comunicação entre componentes e utilização do Hook `useEffect`.
 
-Currently, two official plugins are available:
+## Sobre o projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O Gerenciador de Tarefas é uma aplicação que permite adicionar, visualizar, concluir e excluir tarefas. O projeto também possui um cronômetro que contabiliza o tempo de permanência na página.
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Adicionar novas tarefas.
+- Visualizar tarefas cadastradas.
+- Marcar tarefas como concluídas.
+- Desfazer a conclusão de uma tarefa.
+- Excluir tarefas.
+- Contabilizar tarefas pendentes.
+- Atualizar automaticamente o título da página conforme a quantidade de tarefas pendentes.
+- Cronometrar o tempo de permanência na página.
 
-## Expanding the Oxlint configuration
+## Tecnologias utilizadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React
+- JavaScript
+- HTML
+- CSS
+- Vite
+- Git e GitHub
+
+## Estrutura do projeto
+
+```text
+src/
+├── components/
+│   ├── Formulario.jsx
+│   ├── Lista.jsx
+│   └── Cronometro.jsx
+├── App.jsx
+├── App.css
+└── main.jsx
+```
+
+## Como executar o projeto
+
+1. Clone o repositório:
+
+```bash
+git clone https://github.com/montelws/gerenciador-de-tarefas-react.git
+```
+
+2. Entre na pasta:
+
+```bash
+cd gerenciador-de-tarefas-react
+```
+
+3. Instale as dependências:
+
+```bash
+npm install
+```
+
+4. Inicie o servidor:
+
+```bash
+npm run dev
+```
+
+5. Acesse o endereço indicado no terminal, normalmente `http://localhost:5173`.
+
+## Conceitos aprendidos
+
+### 1. O que acontece se o array de dependências do useEffect for omitido?
+
+Quando o array de dependências é omitido, o `useEffect` é executado após cada renderização do componente. Isso pode causar execuções desnecessárias e problemas de desempenho, dependendo da lógica utilizada.
+
+### 2. Como funciona o compartilhamento de estado (Lifting State Up)?
+
+O Lifting State Up consiste em elevar o estado de um componente filho para um componente pai, permitindo que diferentes componentes compartilhem e utilizem os mesmos dados.
+
+Neste projeto, o componente `App` controla o estado das tarefas e compartilha essas informações com os componentes `Formulario` e `Lista` por meio de props. Dessa forma, o formulário consegue adicionar tarefas e a lista consegue exibir e manipular os dados.
+
+## Uso do useEffect
+
+O projeto utiliza o `useEffect` em duas situações:
+
+- Atualização do título da aba do navegador conforme a quantidade de tarefas pendentes.
+- Controle do cronômetro com `setInterval`, utilizando `clearInterval` para limpar o intervalo quando o componente é desmontado.
+
+## Autor
+
+Desenvolvido por **Matheus** – Estudante de Engenharia de Computação.
+
+[GitHub – montelws](https://github.com/montelws)
