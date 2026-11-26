@@ -1,0 +1,29 @@
+function Lista({ tarefas, concluirTarefa, removerTarefa }) {
+  return (
+    <ul>
+      {tarefas.map((tarefa) => (
+        <li key={tarefa.id}>
+          <span
+            style={{
+              textDecoration: tarefa.concluida
+                ? "line-through"
+                : "none",
+            }}
+          >
+            {tarefa.texto}
+          </span>
+
+          <button onClick={() => concluirTarefa(tarefa.id)}>
+            {tarefa.concluida ? "Desfazer" : "Concluir"}
+          </button>
+
+          <button onClick={() => removerTarefa(tarefa.id)}>
+            Excluir
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default Lista;
